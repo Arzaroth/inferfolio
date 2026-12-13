@@ -2,6 +2,12 @@
 //! TokenGauge finds the live one among them. Both derive the same string from
 //! the same fields, so it is spelled once, here.
 
+/// The stable account id for an API key in both the store and the live login.
+pub fn api_key(key: &str) -> String {
+    let digest = crate::credentials::digest(key.trim().as_bytes());
+    format!("key-{}", &digest[..16])
+}
+
 /// A Claude login: one account in one organization. An account that is both a
 /// personal plan and a seat on a Team holds a login per organization, which
 /// share the `accountUuid` and differ in `organizationUuid`. An `oauthAccount`
@@ -23,6 +29,11 @@ pub fn claude_account(account_id: &str) -> &str {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_key_ignores_surrounding_whitespace() {
+        assert_eq!(api_key(" abc\n"), "key-ba7816bf8f01cfea");
+    }
 
     #[test]
     fn one_account_in_two_organizations_is_two_logins() {

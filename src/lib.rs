@@ -9,5 +9,6 @@
 pub mod accounts;
 pub mod brands;
 pub mod catalog;
+pub mod credentials;
 pub mod plans;
 pub mod usage;
