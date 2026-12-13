@@ -1,0 +1,22 @@
+# Accounts and plans
+
+A Claude account can belong to several organizations. Keep each organization
+in the login ID and accept the bare account for legacy records. API key IDs
+use the first 16 hex digits of the trimmed key's SHA-256 with a `key-` prefix.
+Sidecars instead use all 64 digits of the digest of the original file bytes.
+
+Use `catalog::plan` and `Plan::on` for historical terms. The catalog canary
+compares dollar figures on server-rendered pricing pages with recorded values.
+A change needs review before editing the catalog.
+
+For comparable plans, `plans::pool` expresses usage in units of the largest
+plan and rounds ties to even. For example, an exhausted Pro alongside an
+exhausted Ultra reads 110% of 110%. Clients choose how to render the result.
+A brand can specify an accent while keeping its mark in the foreground colour.
+
+## Sources
+
+- [Identities](../../src/accounts.rs) and [credential files](../../src/credentials.rs)
+- [Plans](../../src/plans.rs) and [catalog](../../src/catalog.rs)
+- [Catalog data](../../src/catalog.json) and [canary](../../scripts/catalog-canary.py)
+- [Marks](../../src/brands.rs) and [licences](../../assets/providers/NOTICE)

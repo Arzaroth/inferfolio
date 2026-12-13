@@ -1,0 +1,8 @@
+# Inferfolio guide
+
+| Question | Start here |
+| --- | --- |
+| Who owns each record and which application reads it? | [Architecture](architecture/index.md) |
+| How do I identify a login or calculate a combined plan? | [Features](features/index.md) |
+| Why does this library exist? | [Decisions](decisions.md) |
+| What is a share or a term? | [Glossary](glossary.md) |
