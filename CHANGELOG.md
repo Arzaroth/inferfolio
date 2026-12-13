@@ -9,3 +9,6 @@
   canary follows the catalog.
 - Shared the API key account ID, login filename filter and sidecar digest
   used by Remuda and TokenGauge.
+- Added a read-only credential profile, Cursor user IDs and expiry parsing
+  for decoded claims.
+- Added readers for TokenGauge snapshots and history, including legacy files.

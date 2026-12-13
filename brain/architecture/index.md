@@ -2,6 +2,7 @@
 
 | Record | Writer | Reader |
 | --- | --- | --- |
+| Snapshot and window history | TokenGauge | Both apps |
 | Credential and matching `.meta.json` | Remuda | Both apps |
 | `.attribution.jsonl` | Remuda | TokenGauge and Remuda |
 | `.proxy-requests.jsonl` and its rotated copy | Remuda | Both apps |
@@ -18,6 +19,7 @@ prices stay absent. A zero is a known amount.
 
 ## Sources
 
+- [Snapshot and window history](../../src/snapshot.rs)
 - [Ledger](../../src/usage/ledger.rs)
 - [Request log](../../src/usage/requests.rs)
 - [Export](../../src/usage/export.rs)

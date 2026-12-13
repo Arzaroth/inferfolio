@@ -9,11 +9,11 @@ versions.
 **Status** Git dependency. Both applications pin a release tag. The library
 builds independently with Cargo.
 
-## Use from a sibling checkout
+## Use with Cargo
 
 ```toml
 [dependencies]
-inferfolio = { path = "../inferfolio" }
+inferfolio = { git = "https://github.com/Arzaroth/inferfolio", tag = "v0.1.0" }
 ```
 
 ```rust
@@ -33,15 +33,19 @@ paths and wire formats stay the same.
 
 | Module | What it provides |
 | --- | --- |
-| `accounts` | Claude account and organization IDs, plus API key IDs |
+| `accounts` | Claude organization IDs, Cursor subjects and API key IDs |
 | `brands` | Provider marks, foreground colours and accents |
 | `catalog` | Subscription terms, prices and weights by effective date |
 | `plans` | Seat classification, weighted totals and split bars |
 | `usage` | Attribution ledger, proxy request log, token counts and priced exports |
 
-The new `credentials` module lists login names in an open directory and
-computes the digest of the bytes a caller read. Each app still picks the
-directory, checks permissions and decides which login is trustworthy.
+Use `credentials::Meta` for the complete sidecar and
+`credentials::verified_profile` to read just the account, label and tiers.
+Pass the original credential bytes so the reader can detect a mismatched
+pair of files. Each app selects the directory and checks permissions.
+
+The `snapshot` module reads current and legacy TokenGauge snapshots and
+window history. It leaves window resets and display decisions to the caller.
 Inferfolio has no network client or dependency on either app or Selvedge.
 
 ## Development

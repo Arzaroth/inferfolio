@@ -11,13 +11,13 @@ The shared formats come first. See the [glossary](brain/glossary.md) and
 
 ## M1 - Credential readers
 
-- [ ] Compare offline identity and expiry rules using synthetic provider files.
-- [ ] Share parsing where the same inputs must give the same answer.
+- [x] Compare offline identity and expiry rules using synthetic provider files.
+- [x] Share parsing where the same inputs must give the same answer.
       Keep permission checks, fallback order and refresh decisions explicit.
 
-## Later
+## M2 - Snapshot compatibility
 
-- [ ] Define the common fields of the usage snapshot and window history with
+- [x] Define the common fields of the usage snapshot and window history with
       compatibility tests for older installations.
 
 ## Not planned

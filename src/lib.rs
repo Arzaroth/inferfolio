@@ -11,4 +11,5 @@ pub mod brands;
 pub mod catalog;
 pub mod credentials;
 pub mod plans;
+pub mod snapshot;
 pub mod usage;

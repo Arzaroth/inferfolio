@@ -26,9 +26,25 @@ pub fn claude_account(account_id: &str) -> &str {
         .map_or(account_id, |(account, _)| account)
 }
 
+/// Cursor uses the second component of the token subject as the user id.
+pub fn cursor_user(subject: &str) -> Option<&str> {
+    subject
+        .split('|')
+        .nth(1)
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn cursor_subjects() {
+        assert_eq!(cursor_user("issuer| user |extra"), Some("user"));
+        assert_eq!(cursor_user("issuer| "), None);
+        assert_eq!(cursor_user("issuer"), None);
+    }
 
     #[test]
     fn a_key_ignores_surrounding_whitespace() {
