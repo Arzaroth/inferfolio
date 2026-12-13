@@ -6,8 +6,8 @@ subscriptions and usage. Remuda knows which login a request used. TokenGauge
 knows what it cost. They exchange records even when installed at different
 versions.
 
-**Status** Local development. The library builds on its own. Both applications
-currently use sibling checkouts of `inferfolio` and `selvedge`.
+**Status** Git dependency. Both applications pin a release tag. The library
+builds independently with Cargo.
 
 ## Use from a sibling checkout
 

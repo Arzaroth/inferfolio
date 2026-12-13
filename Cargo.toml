@@ -5,6 +5,7 @@ edition = "2024"
 rust-version = "1.89"
 description = "Shared AI provider identities, plans and usage records for Remuda and TokenGauge"
 license = "MIT OR WTFPL"
+repository = "https://github.com/Arzaroth/inferfolio"
 publish = false
 
 [dependencies]
