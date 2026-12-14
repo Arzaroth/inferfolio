@@ -9,6 +9,11 @@
 //! [`Row::from`] and [`Row::until`]. A reader that splits spend at an instant
 //! (a quota window resetting mid-day) asks for that.
 //!
+//! The record adds up every device TokenGauge syncs, and holds each one's
+//! usage only up to when that device last reported: [`UsageExport::devices`]
+//! says when. A reader that needs every dollar of a stretch checks that no
+//! device it still counts on reported before the stretch ended.
+//!
 //! A field is only ever added; anything else is a new [`SCHEMA_VERSION`],
 //! which an older reader refuses rather than misreads.
 
@@ -31,7 +36,20 @@ pub struct UsageExport {
     /// The first day the record holds, when it holds any.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub covers_from: Option<String>,
+    /// The devices the record adds up. Empty from a TokenGauge that does
+    /// not say.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub devices: Vec<Device>,
     pub rows: Vec<Row>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Device {
+    /// When the device last reported, in ms: for the machine that wrote the
+    /// export, when it last read its own transcripts. Usage since then is not
+    /// in the export.
+    pub reported_at: i64,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
@@ -138,6 +156,7 @@ mod tests {
             generated_at: 1_000,
             currency: "USD".into(),
             covers_from: Some("2026-10-01".into()),
+            devices: Vec::new(),
             rows: vec![Row {
                 date: "2026-11-01".into(),
                 provider: "claude".into(),
@@ -244,6 +263,20 @@ mod tests {
         let text = serde_json::to_string(&export).unwrap();
         assert!(
             text.contains(r#""source":"proxy","from":3600000,"until":7200000,"sessions""#),
+            "{text}"
+        );
+        assert_eq!(UsageExport::parse(text.as_bytes()).unwrap(), export);
+    }
+
+    #[test]
+    fn the_export_says_when_each_device_last_reported() {
+        let mut export = export();
+        export.devices = vec![Device { reported_at: 400 }, Device { reported_at: 900 }];
+        let text = serde_json::to_string(&export).unwrap();
+        assert!(
+            text.contains(
+                r#""coversFrom":"2026-10-01","devices":[{"reportedAt":400},{"reportedAt":900}],"rows""#
+            ),
             "{text}"
         );
         assert_eq!(UsageExport::parse(text.as_bytes()).unwrap(), export);
