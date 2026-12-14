@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Added
+
+- A usage export can say when each device it adds up last reported
+  (`devices`, each with `reportedAt`), so a reader knows where the record
+  may lack a device's usage. `UsageExport` gains the `devices` field.
+
 ## [0.1.0] - 2026-12-13
 
 ### Added
