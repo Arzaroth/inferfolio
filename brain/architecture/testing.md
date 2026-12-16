@@ -3,8 +3,9 @@
 ## Branch checks
 
 Run `mise run check` during development. Run `mise run gate` on committed
-changes after fetching the target branch. Set `BASE_REF` for a non-default
-target. Coverage must reach 98% of Rust lines. The gate also validates the usage export specification. Run the compatibility tests when changing the wire format.
+changes after fetching the target branch. If `origin/HEAD` is missing or points to the wrong target,
+set `BASE_REF` to a fetched ref that shares history with the branch, for example
+`BASE_REF=origin/master mise run gate`. Coverage must reach 98% of Rust lines. The gate also validates the usage export specification. Run the compatibility tests when changing the wire format.
 
 PRs check mapped contracts and compare security findings with the merge base.
 `mise run audit` checks the full history for secrets and the current tree for
