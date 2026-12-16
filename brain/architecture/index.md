@@ -11,8 +11,8 @@
 The ledger resolves a session first, then the active login at the time of
 the request. Earlier usage stays unattributed. Proxy request IDs match what
 the client received, so TokenGauge can recognise a request in a transcript.
-The spend export carries a schema version. An older reader rejects a newer
-schema. Add compatible fields with defaults. Its `devices` say when each
+The [usage export specification](../../openspec/specs/usage-export/spec.md)
+records compatibility and missing values. Its `devices` say when each
 device the record adds up last reported: usage since then is missing, and
 how long a silent device still counts is the reader's call.
 

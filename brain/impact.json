@@ -1,0 +1,18 @@
+{
+  "brain/features/index.md": [
+    "src/accounts.rs",
+    "src/credentials.rs",
+    "src/catalog.*",
+    "src/plans.rs",
+    "src/brands.rs"
+  ],
+  "brain/architecture/index.md": [
+    "src/snapshot.rs",
+    "src/usage/ledger.rs",
+    "src/usage/requests.rs",
+    "src/usage/mod.rs"
+  ],
+  "openspec/specs/usage-export/spec.md": [
+    "src/usage/export.rs"
+  ]
+}

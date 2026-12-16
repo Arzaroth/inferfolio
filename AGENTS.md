@@ -1,0 +1,29 @@
+# Inferfolio
+
+Start at [brain/BRAIN.md](brain/BRAIN.md) and follow the relevant topic.
+
+## Contracts
+
+- Treat persisted account IDs and field names as contracts across releases.
+  Test old input and exact serialized output. Never put real credentials in tests.
+- Keep catalog history. Add dated terms and preserve source attribution.
+- Keep provider artwork notices with the assets.
+- Check both callers when a public type, provider ID or output changes.
+
+## Completion
+
+- Preserve layered commits with bracketed branch subjects and at most 149 files per branch.
+- Correct affected brain pages in the same branch. Cite implementation and tests.
+  Maintain [contract paths](brain/impact.json). For an unchanged mapped page,
+  explain why in a commit body with `Brain-unchanged: path.md | reason`.
+- Update [Unreleased](CHANGELOG.md) for user-visible changes.
+- Run `mise run check` while editing and `mise run gate` on committed work.
+  Keep the 98% line coverage gate green.
+  Use `mise run audit` for full history, dependency and documentation checks.
+- Use [feature-treatment](.claude/skills/feature-treatment/SKILL.md) for OCR
+  before automatic PR review. Coordinate the shared slot and batch fixes.
+  Only push to origin. Use [release](.claude/skills/release/SKILL.md) for releases.
+
+Exercise Remuda and TokenGauge against this checkout for public contract
+changes. Validate the [usage export spec](openspec/specs/usage-export/spec.md)
+with the pinned OpenSpec CLI. Coordinate tag changes with both consumers.
