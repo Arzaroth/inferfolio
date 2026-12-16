@@ -12,6 +12,10 @@ directly to experiment with another threshold. The local gate and CI coverage jo
 [the same test script](../../.repo/test) for coverage and strict OpenSpec
 validation of the usage export specification. Run the compatibility tests when changing the wire format.
 
+The gate fails if the branch has no commits beyond the comparison base.
+On a fork, fetch the upstream target and set `BASE_REF` to that ref.
+For a full scan without a branch diff, use `mise run audit`.
+
 PRs check mapped contracts and compare security findings with the merge base.
 `mise run audit` checks the full history for secrets and the current tree for
 security issues. It also lists source changes since each mapped page was edited.
