@@ -4,7 +4,8 @@
 
 Run `mise run check` during development. Run `mise run gate` on committed
 changes after fetching the target branch. If `origin/HEAD` is missing or points to the wrong target,
-set `BASE_REF` to a fetched ref that shares history with the branch, for example
+set `BASE_REF` to the remote-tracking ref for the PR target branch. For a PR
+that targets `master` on `origin`, run
 `BASE_REF=origin/master mise run gate`. The gate enforces 98% Rust line coverage
 even if the shell sets `INFERFOLIO_COVERAGE_FLOOR`. Run `scripts/coverage.sh --check`
 directly to experiment with another threshold. The local gate and CI coverage job both run
