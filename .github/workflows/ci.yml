@@ -34,3 +34,4 @@ jobs:
           tool: cargo-llvm-cov@0.9.1
       - run: shellcheck scripts/coverage.sh
       - run: scripts/coverage.sh --check
+      - run: OPENSPEC_TELEMETRY=0 npx --yes @fission-ai/openspec@2.4.1 validate --all --strict --no-interactive
