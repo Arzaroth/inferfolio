@@ -6,3 +6,4 @@
 | How do I identify a login or calculate a combined plan? | [Features](features/index.md) |
 | Why does this library exist? | [Decisions](decisions.md) |
 | What is a share or a term? | [Glossary](glossary.md) |
+| How do I verify a branch? | [Testing](architecture/testing.md) |

@@ -14,5 +14,10 @@
   ],
   "openspec/specs/usage-export/spec.md": [
     "src/usage/export.rs"
+  ],
+  "brain/architecture/testing.md": [
+    ".github/workflows/ci.yml",
+    "scripts/coverage.sh",
+    ".repo/test"
   ]
 }
