@@ -7,8 +7,9 @@ changes after fetching the target branch. If `origin/HEAD` is missing or points 
 set `BASE_REF` to a fetched ref that shares history with the branch, for example
 `BASE_REF=origin/master mise run gate`. The gate enforces 98% Rust line coverage
 even if the shell sets `INFERFOLIO_COVERAGE_FLOOR`. Run `scripts/coverage.sh --check`
-directly to experiment with another threshold. The gate also validates the usage
-export specification. Run the compatibility tests when changing the wire format.
+directly to experiment with another threshold. The local gate and CI coverage job both run
+[the same test script](../../.repo/test) for coverage and strict OpenSpec
+validation of the usage export specification. Run the compatibility tests when changing the wire format.
 
 PRs check mapped contracts and compare security findings with the merge base.
 `mise run audit` checks the full history for secrets and the current tree for
