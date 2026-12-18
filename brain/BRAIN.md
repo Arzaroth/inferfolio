@@ -8,4 +8,4 @@
 | What is a share or a term? | [Glossary](glossary.md) |
 | How do I verify a branch? | [Testing](architecture/testing.md) |
 
-See the [decision register](decisions/INDEX.md) for rule ownership, rationale and evidence.
+See the [decision register](decisions/README.md) for rule ownership, rationale and evidence.
