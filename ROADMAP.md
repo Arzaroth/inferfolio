@@ -1,7 +1,7 @@
 # Roadmap
 
 The shared formats come first. See the [glossary](brain/glossary.md) and
-[design decisions](brain/decisions.md) for the boundary between the apps.
+[boundary decision](brain/decisions/DEC-20261218-c2a250-shared-provider-library.md) for the boundary between the apps.
 
 ## M0 - Foundation
 
