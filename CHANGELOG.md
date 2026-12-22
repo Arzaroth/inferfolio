@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The catalog canary reports a plan whose price moved to an amount the pricing
+  page already showed elsewhere. It used to call that page unchanged.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added

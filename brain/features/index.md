@@ -11,7 +11,11 @@ get the ID, label and seat tiers. They must check permissions before reading.
 The writer checks canonical lowercase hex with `Meta::matches`.
 
 Use `catalog::plan` and `Plan::on` for historical terms. The catalog canary
-compares dollar figures on server-rendered pricing pages with recorded values.
+compares dollar figures on server-rendered pricing pages with recorded values:
+every amount on the page (`figures`), and the amounts that follow each plan's
+name as the page spells it (`planFigures`), so a price moving to an amount
+already shown elsewhere is reported. A plan name that no longer has a price
+after it is reported as changed.
 A change needs review before editing the catalog.
 
 For comparable plans, `plans::pool` expresses usage in units of the largest
@@ -23,5 +27,5 @@ A brand can specify an accent while keeping its mark in the foreground colour.
 
 - [Identities](../../src/accounts.rs) and [credential files](../../src/credentials.rs)
 - [Plans](../../src/plans.rs) and [catalog](../../src/catalog.rs)
-- [Catalog data](../../src/catalog.json) and [canary](../../scripts/catalog-canary.py)
+- [Catalog data](../../src/catalog.json) and [canary](../../scripts/catalog-canary.py) with its [tests](../../scripts/test_catalog_canary.py)
 - [Marks](../../src/brands.rs) and [licences](../../assets/providers/NOTICE)

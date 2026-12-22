@@ -9,8 +9,8 @@ that targets `master` on `origin`, run
 `BASE_REF=origin/master mise run gate`. The gate enforces 98% Rust line coverage
 even if the shell sets `INFERFOLIO_COVERAGE_FLOOR`. Run `scripts/coverage.sh --check`
 directly to experiment with another threshold. The local gate and CI coverage job both run
-[the same test script](../../.repo/test) for coverage and strict OpenSpec
-validation of the usage export specification. Run the compatibility tests when changing the wire format.
+[the same test script](../../.repo/test) for the catalog canary's offline tests,
+coverage and strict OpenSpec validation of the usage export specification. Run the compatibility tests when changing the wire format.
 
 The gate fails if the branch has no commits beyond the comparison base.
 On a fork, fetch the upstream target and set `BASE_REF` to that ref.
@@ -41,7 +41,7 @@ These measurements neither approve changes nor trigger OCR.
 - [Workflow](../../.github/workflows/evidence.yml), [paired measurements](../../.repo/evidence.py) and [workload](../../.repo/scenario.py)
 
 [Gate](../../mise-tasks/gate), [project tests](../../.repo/test),
-[coverage](../../scripts/coverage.sh), [security workflow](../../.github/workflows/baseline.yml),
+[coverage](../../scripts/coverage.sh), [canary tests](../../scripts/test_catalog_canary.py), [security workflow](../../.github/workflows/baseline.yml),
 [documentation checks](../../.repo/brain.py)
 
 [Native jobs](../../.github/workflows/ci.yml)
