@@ -121,6 +121,14 @@ class PlanPrices(unittest.TestCase):
                 self.assertIn(says, line)
                 self.assertNotIn("gone", line)
 
+    def test_a_price_split_across_elements_is_read_whole_at_the_limit(self):
+        lead = "<i>x</i>" * (canary.PRICE_WITHIN - 1)
+        kind, line = self.reprice(
+            "grok", "Premium", "<span>$</span><span>30", f"{lead}<span>$</span><!-- --><span>100"
+        )
+        self.assertEqual(kind, "changed")
+        self.assertIn("Premium at $100, was $30", line)
+
     def test_a_plan_that_loses_its_price_is_changed(self):
         kind, line = self.reprice("claude", "Max", "$100", "Contact us")
         self.assertEqual(kind, "changed")

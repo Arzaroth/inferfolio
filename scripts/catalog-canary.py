@@ -30,6 +30,7 @@ PRICE_WITHIN = 5
 
 def text_nodes(page):
     page = re.sub(r"(?s)<(script|style)[^>]*>.*?</\1>", " ", page)
+    page = re.sub(r"\$\s*(?:<[^>]+>\s*)+(?=\d)", "$", page)
     nodes = (" ".join(html.unescape(n).split()) for n in re.split(r"<[^>]+>", page))
     return [n for n in nodes if n]
 
