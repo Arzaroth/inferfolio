@@ -8,7 +8,7 @@
 
 **When** 2026-12-22
 
-**What** `pricing.planFigures` records, for each server-rendered page, the amounts that follow each plan's name up to the next plan's name. The name is the page's own label and must be a whole text node. The canary compares these runs beside the page's set of `figures`. The first amount must be within five text nodes of the name, otherwise the name is a mention and is skipped. A plan with no priced name left on a page that was read is reported as changed.
+**What** `pricing.planFigures` records, for each server-rendered page, the amounts that follow each plan's name up to the next plan's name. The name is the page's own label and must be a whole text node. The canary compares these runs beside the page's set of `figures`. The first amount must be within five text nodes of the name, otherwise the name is a mention and is skipped. Every amount within those nodes is compared, even beyond the recorded number, so a discount beside the old price is reported. A plan with no priced name left on a page that was read is reported as changed.
 
 **Why** A set of amounts cannot tell which plan an amount belongs to. The recorded sets include token prices and model allowances, so a plan could move to an amount already on the page while its old amount also remained, and the page read as unchanged. Counting amounts would catch this but would also open an issue for every model a provider adds. Reporting a lost plan name keeps a renamed plan or a new layout from silently ending the check.
 

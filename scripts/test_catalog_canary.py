@@ -31,7 +31,8 @@ CLAUDE = (
     <span>$20</span> if billed monthly.</p>
     <h3>Max</h3><p>For all-day work</p><span>$100</span><p>Per month</p><a>Try Claude</a>
     <p>Everything in Pro, plus:</p><p>$100 a month in API credits</p>
-    <h3>Ultra</h3><p>For your longest tasks</p><span>$200</span><p>Per month</p>
+    <h3>Ultra</h3><p>For your longest tasks</p><span>$200</span><p>Per month</p><a>Try Claude</a>
+    <p>Everything in Max, plus:</p><p>No 5-hour limit</p><p>10x Pro usage every week*</p>
     <p>$200 a month in API credits, up from $100 on Max</p>
     <table><tr><th>Pro</th><th>Max</th><th>Ultra</th></tr>
     <tr><td>Chat</td><td>Yes</td><td>Yes</td><td>Yes</td><td>API credits</td><td>No</td>
@@ -76,6 +77,7 @@ OPENCODE = (
     """
     <h3>Go</h3><span>$10</span><span>per month</span><p>Curated models</p>
     <h3>Go Plus</h3><span>$40</span><span>per month</span><p>Everything included in Go</p>
+    <p>Higher limits</p><p>Built for larger projects</p><a>Subscribe to Go Plus</a>
     <td>Kimi K3</td><td>$15</td><td>$60</td><td>Go: $15; Go Plus: $60</td>
     """,
 )
@@ -85,7 +87,8 @@ PAGES = {"claude": CLAUDE, "codex": CODEX, "grok": GROK, "opencode": OPENCODE}
 def check(name, edit=lambda cards: cards, **pricing):
     recorded, cards = PAGES[name]
     elsewhere = "".join(f"<td>${f:g} / MTok</td>" for f in recorded["figures"])
-    page = f"<main>{edit(cards)}</main><h2>API</h2><table>{elsewhere}</table>"
+    features = "<li>Feature</li>" * canary.PRICE_WITHIN
+    page = f"<main>{edit(cards)}{features}</main><h2>API</h2><table>{elsewhere}</table>"
     pricing = {"url": "https://example.com/pricing", "rendered": "server", **recorded, **pricing}
     return canary.check(name, pricing, lambda url: page)
 
@@ -128,6 +131,15 @@ class PlanPrices(unittest.TestCase):
         )
         self.assertEqual(kind, "changed")
         self.assertIn("Premium at $100, was $30", line)
+
+    def test_a_discount_beside_the_old_price_is_changed(self):
+        for old in ("<del>$40</del>", "<span class=\"line-through\">$40</span>"):
+            with self.subTest(old):
+                kind, line = self.reprice(
+                    "opencode", "Go Plus", "<span>$40</span>", f"{old}<span>$15</span>"
+                )
+                self.assertEqual(kind, "changed")
+                self.assertIn("Go Plus at $40, $15, was $40", line)
 
     def test_a_plan_that_loses_its_price_is_changed(self):
         kind, line = self.reprice("claude", "Max", "$100", "Contact us")

@@ -42,15 +42,18 @@ def figures(nodes):
 
 def plan_figures(nodes, expected):
     """For each plan, the distinct runs of amounts that follow its name, up to
-    the next plan's name and no longer than the run `expected` records."""
+    the next plan's name. A run is as long as the one `expected` records, or
+    longer when more amounts sit by the name, as a discount beside a struck-out
+    price does."""
     seen = {plan: [] for plan in expected}
     for i, plan in enumerate(nodes):
         if plan not in expected:
             continue
         card = list(itertools.takewhile(lambda n: n not in expected, nodes[i + 1 :]))
-        if not figures(card[:PRICE_WITHIN]):
+        beside = len(figures(card[:PRICE_WITHIN]))
+        if not beside:
             continue
-        amounts = figures(card)[: len(expected[plan])]
+        amounts = figures(card)[: max(beside, len(expected[plan]))]
         if amounts not in seen[plan]:
             seen[plan].append(amounts)
     return seen
