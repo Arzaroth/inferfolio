@@ -13,6 +13,9 @@ directly to experiment with another threshold. The local gate and CI coverage jo
 coverage and strict OpenSpec validation of the usage export specification. Run the compatibility tests when changing the wire format.
 
 The gate fails if the branch has no commits beyond the comparison base.
+It also fails if the branch exceeds a file limit in
+[reviewers.json](../../.repo/reviewers.json). See
+[DEC-20261222-12e355](../decisions/DEC-20261222-12e355-reviewer-file-limits.md).
 On a fork, fetch the upstream target and set `BASE_REF` to that ref.
 For a full scan without a branch diff, use `mise run audit`.
 
