@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-23
+
 ### Added
 
 - Inferfolio’s crystal stack logo now appears in the README.
