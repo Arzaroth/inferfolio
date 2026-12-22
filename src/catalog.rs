@@ -9,7 +9,8 @@
 //! The table is `catalog.json`, compiled in. A term with no `from` held
 //! before anything recorded; a missing price or weight is one nobody has
 //! verified, never a guess. `pricing` names the page the canary workflow
-//! watches and the dollar figures it last saw there.
+//! watches and the dollar figures it last saw there. Its `planFigures`, the
+//! amounts after each plan's name on that page, are read by the canary alone.
 
 use std::collections::BTreeMap;
 use std::sync::OnceLock;

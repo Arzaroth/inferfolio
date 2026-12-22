@@ -38,7 +38,7 @@ jobs:
         run: |
           title="Plan catalog: a pricing page changed"
           {
-            echo "The canary found a pricing page whose dollar figures no longer match \`src/catalog.json\`. Check the page, update the plan's terms if a price or allowance changed, and record the page's figures."
+            echo "The canary found a pricing page whose dollar figures no longer match \`src/catalog.json\`. Check the page, update the plan's terms if a price or allowance changed, and record the page's figures under \`figures\` and \`planFigures\`."
             echo
             echo '```'
             cat report.txt
