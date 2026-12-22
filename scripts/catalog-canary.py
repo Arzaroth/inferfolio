@@ -19,13 +19,19 @@ CATALOG = Path(__file__).resolve().parent.parent / "src" / "catalog.json"
 USER_AGENT = "inferfolio-catalog-canary (+https://github.com/Arzaroth/inferfolio)"
 
 
-def figures(page):
-    text = re.sub(r"(?s)<(script|style)[^>]*>.*?</\1>", " ", page)
-    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
-    found = set()
-    for m in re.finditer(r"\$\s?(\d+(?:,\d{3})*(?:\.\d+)?)", text):
-        found.add(float(m.group(1).replace(",", "")))
-    return found
+def text_nodes(page):
+    page = re.sub(r"(?s)<(script|style)[^>]*>.*?</\1>", " ", page)
+    nodes = (" ".join(html.unescape(n).split()) for n in re.split(r"<[^>]+>", page))
+    return [n for n in nodes if n]
+
+
+def figures(nodes):
+    found = re.findall(r"\$\s?(\d+(?:,\d{3})*(?:\.\d+)?)", " ".join(nodes))
+    return [float(f.replace(",", "")) for f in found]
+
+
+def show(amounts):
+    return ", ".join(f"${x:g}" for x in amounts) or "none"
 
 
 def fetch(url):
@@ -39,17 +45,16 @@ def check(provider, pricing, read=fetch):
     if pricing["rendered"] != "server":
         return ("unchecked", f"{provider}: {url} fills its prices in with a script")
     try:
-        seen = figures(read(url))
+        nodes = text_nodes(read(url))
     except (urllib.error.URLError, TimeoutError, OSError) as e:
         return ("unread", f"{provider}: {url} could not be read ({e})")
+    seen = set(figures(nodes))
     expected = set(float(f) for f in pricing.get("figures", []))
     if not seen:
         return ("unread", f"{provider}: {url} showed no dollar figure at all")
     added, gone = sorted(seen - expected), sorted(expected - seen)
     if not added and not gone:
         return ("same", f"{provider}: {url} unchanged")
-    def show(xs):
-        return ", ".join(f"${x:g}" for x in xs) or "none"
     return ("changed", f"{provider}: {url} now shows {show(added)} new, {show(gone)} gone")
 
 
