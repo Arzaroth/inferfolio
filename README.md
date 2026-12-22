@@ -1,3 +1,5 @@
+<p align="center"><img src="icon.png" width="112" alt=""></p>
+
 # Inferfolio
 
 Inferfolio is the Rust library that lets [Remuda](https://github.com/Arzaroth/remuda)

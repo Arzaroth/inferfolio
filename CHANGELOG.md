@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Inferfolio’s crystal stack logo now appears in the README.
+
 ### Fixed
 
 - The catalog canary reports a plan whose price moved to an amount the pricing
