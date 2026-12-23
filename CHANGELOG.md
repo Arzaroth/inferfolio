@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Mistral has a provider mark and an accent colour.
+
 ## [0.2.1] - 2026-12-23
 
 ### Added
