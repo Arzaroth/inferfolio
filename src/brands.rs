@@ -98,6 +98,12 @@ pub const BRANDS: &[Brand] = &[
         foreground_mark: false,
     },
     Brand {
+        id: "mistral",
+        svg: include_str!("../assets/providers/mistral.svg"),
+        color: Some("#FF5229"),
+        foreground_mark: false,
+    },
+    Brand {
         id: "muse",
         svg: include_str!("../assets/providers/muse.svg"),
         color: Some("#0866FF"),
@@ -163,6 +169,7 @@ mod tests {
     fn kimi_draws_its_k_in_the_foreground_and_claude_in_its_colour() {
         assert_eq!(brand("kimi").unwrap().mark_color(), None);
         assert_eq!(brand("claude").unwrap().mark_color(), Some("#DE7356"));
+        assert_eq!(brand("mistral").unwrap().mark_color(), Some("#FF5229"));
     }
 
     #[test]
