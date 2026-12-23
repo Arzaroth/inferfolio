@@ -15,7 +15,7 @@ builds independently with Cargo.
 
 ```toml
 [dependencies]
-inferfolio = { git = "https://github.com/Arzaroth/inferfolio", tag = "v0.2.1" }
+inferfolio = { git = "https://github.com/Arzaroth/inferfolio", tag = "v0.2.2" }
 ```
 
 ```rust
