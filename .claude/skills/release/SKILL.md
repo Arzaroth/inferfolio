@@ -11,8 +11,8 @@ body carries `Decision: DEC-20261219-417503`
 which a file that starts carrying the version joins). Run the full
 gate in AGENTS.md and verify the tag matches the package version.
 Use babysit-pr to push the release branch to origin and open a ready PR
-on the GitHub mirror. Wait for CI, hosted OCR and required approvals.
-Integrate under AGENTS.md and verify the resulting master on both hosts.
+on GitHub. Wait for CI, hosted OCR and required approvals.
+Integrate under AGENTS.md and verify the merged commit on GitHub.
 Check the integrated version and changelog before tagging that exact SHA.
 Push only the matching annotated vX.Y.Z tag to origin. Verify the Release workflow and tag are available before
 switching consumers to that tag. This library uses Git tags for distribution.
