@@ -78,7 +78,38 @@ impl Request {
     }
 }
 
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Attribution {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub alias: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub application: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub session_digest: Option<String>,
+}
+
+pub fn session_digest(session: &str) -> String {
+    super::account_digest(&format!("proxy-session:{session}"))
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Entry {
+    #[serde(flatten)]
+    pub request: Request,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub attribution: Option<Attribution>,
+}
+
 pub fn append(store: &Path, request: &Request) -> io::Result<()> {
+    write(store, request)
+}
+
+pub fn append_entry(store: &Path, entry: &Entry) -> io::Result<()> {
+    write(store, entry)
+}
+
+fn write(store: &Path, request: &impl Serialize) -> io::Result<()> {
     let _lock = super::lock(store, LOCK)?;
     let path = store.join(FILE);
     if fs::metadata(&path).is_ok_and(|m| m.len() >= ROTATE_AT) {
@@ -91,6 +122,14 @@ pub fn append(store: &Path, request: &Request) -> io::Result<()> {
 /// so a rotation cannot land between the two reads. No lock file means no
 /// request was ever written.
 pub fn read(store: &Path) -> io::Result<Vec<Request>> {
+    read_records(store)
+}
+
+pub fn read_entries(store: &Path) -> io::Result<Vec<Entry>> {
+    read_records(store)
+}
+
+fn read_records<T: serde::de::DeserializeOwned>(store: &Path) -> io::Result<Vec<T>> {
     let lock = match fs::File::open(store.join(LOCK)) {
         Ok(lock) => lock,
         Err(err) if err.kind() == io::ErrorKind::NotFound => return Ok(Vec::new()),
@@ -160,6 +199,40 @@ mod tests {
         let store = crate::usage::temp_store("requests-none");
         assert!(read(&store).unwrap().is_empty());
         let _ = fs::remove_dir_all(&store);
+    }
+
+    #[test]
+    fn mixed_journals_preserve_the_old_request_shape() {
+        let store = crate::usage::temp_store("mixed-journal");
+        assert!(read_entries(&store).unwrap().is_empty());
+        append(&store, &request(1)).unwrap();
+        let entry = Entry {
+            request: request(2),
+            attribution: Some(Attribution {
+                alias: Some("review".into()),
+                application: Some("OCR".into()),
+                session_digest: Some(session_digest("private-session")),
+            }),
+        };
+        append_entry(&store, &entry).unwrap();
+        assert_eq!(read(&store).unwrap(), [request(1), request(2)]);
+        let entries = read_entries(&store).unwrap();
+        assert_eq!(entries[0].attribution, None);
+        assert_eq!(entries[1], entry);
+        assert_eq!(
+            serde_json::to_string(&entries[0]).unwrap(),
+            serde_json::to_string(&request(1)).unwrap()
+        );
+        let value = serde_json::to_value(entry).unwrap();
+        assert_eq!(
+            value["attribution"],
+            serde_json::json!({
+                "alias":"review", "application":"OCR",
+                "sessionDigest":super::super::account_digest("proxy-session:private-session")
+            })
+        );
+        assert!(!value.to_string().contains("private-session"));
+        fs::remove_dir_all(store).unwrap();
     }
 
     #[test]

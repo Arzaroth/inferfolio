@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Proxy journals can carry alias, application and session attribution while remaining readable by older clients.
+
 ## [0.2.2] - 2026-12-24
 
 ### Added
