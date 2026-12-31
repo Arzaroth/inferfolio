@@ -202,6 +202,40 @@ mod tests {
     }
 
     #[test]
+    fn mixed_journals_preserve_the_old_request_shape() {
+        let store = crate::usage::temp_store("mixed-journal");
+        assert!(read_entries(&store).unwrap().is_empty());
+        append(&store, &request(1)).unwrap();
+        let entry = Entry {
+            request: request(2),
+            attribution: Some(Attribution {
+                alias: Some("review".into()),
+                application: Some("OCR".into()),
+                session_digest: Some(session_digest("private-session")),
+            }),
+        };
+        append_entry(&store, &entry).unwrap();
+        assert_eq!(read(&store).unwrap(), [request(1), request(2)]);
+        let entries = read_entries(&store).unwrap();
+        assert_eq!(entries[0].attribution, None);
+        assert_eq!(entries[1], entry);
+        assert_eq!(
+            serde_json::to_string(&entries[0]).unwrap(),
+            serde_json::to_string(&request(1)).unwrap()
+        );
+        let value = serde_json::to_value(entry).unwrap();
+        assert_eq!(
+            value["attribution"],
+            serde_json::json!({
+                "alias":"review", "application":"OCR",
+                "sessionDigest":super::super::account_digest("proxy-session:private-session")
+            })
+        );
+        assert!(!value.to_string().contains("private-session"));
+        fs::remove_dir_all(store).unwrap();
+    }
+
+    #[test]
     fn a_full_file_rotates_and_both_halves_are_read() {
         let store = crate::usage::temp_store("requests-rotate");
         append(&store, &request(1)).unwrap();
