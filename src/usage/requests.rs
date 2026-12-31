@@ -78,7 +78,38 @@ impl Request {
     }
 }
 
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Attribution {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub alias: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub application: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub session_digest: Option<String>,
+}
+
+pub fn session_digest(session: &str) -> String {
+    super::account_digest(&format!("proxy-session:{session}"))
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Entry {
+    #[serde(flatten)]
+    pub request: Request,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub attribution: Option<Attribution>,
+}
+
 pub fn append(store: &Path, request: &Request) -> io::Result<()> {
+    write(store, request)
+}
+
+pub fn append_entry(store: &Path, entry: &Entry) -> io::Result<()> {
+    write(store, entry)
+}
+
+fn write(store: &Path, request: &impl Serialize) -> io::Result<()> {
     let _lock = super::lock(store, LOCK)?;
     let path = store.join(FILE);
     if fs::metadata(&path).is_ok_and(|m| m.len() >= ROTATE_AT) {
@@ -91,6 +122,14 @@ pub fn append(store: &Path, request: &Request) -> io::Result<()> {
 /// so a rotation cannot land between the two reads. No lock file means no
 /// request was ever written.
 pub fn read(store: &Path) -> io::Result<Vec<Request>> {
+    read_records(store)
+}
+
+pub fn read_entries(store: &Path) -> io::Result<Vec<Entry>> {
+    read_records(store)
+}
+
+fn read_records<T: serde::de::DeserializeOwned>(store: &Path) -> io::Result<Vec<T>> {
     let lock = match fs::File::open(store.join(LOCK)) {
         Ok(lock) => lock,
         Err(err) if err.kind() == io::ErrorKind::NotFound => return Ok(Vec::new()),
